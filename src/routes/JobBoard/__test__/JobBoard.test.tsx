@@ -1,18 +1,46 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render } from '@/tests/customRender'
-import { screen } from '@testing-library/react'
+import { cleanup, screen } from '@testing-library/react'
 import JobBoard from '../JobBoard'
-import jobs from '../jobs.json'
+import JobData from '@/types/JobListing'
+
+const mockJobs = vi.hoisted((): JobData[] => [])
+
+vi.mock('../jobs.json', () => ({ default: mockJobs }))
 
 describe('JobBoard', () => {
-    it('should render the JobBoard page', async () => {
+    afterEach(() => {
+        cleanup()
+        mockJobs.length = 0
+    })
+
+    it('should show the sponsorship card when there are no jobs', async () => {
         render(<JobBoard />)
 
-        const title = await screen.findByText('✨ Job Board ✨')
-        expect(title).toBeVisible()
+        expect(await screen.findByText('✨ Job Board ✨')).toBeVisible()
+        expect(screen.getByTestId('job-empty-card')).toHaveTextContent('Want to post a job to our community?')
 
-        const jobCards = await screen.findAllByTestId('job-card')
-        expect(jobCards).toHaveLength(jobs.length)
-        jobCards.forEach(jobCard => expect(jobCard).toBeVisible())
+        const link = screen.getByRole('link', { name: 'Contact our team about event sponsorship.' })
+        expect(link).toHaveAttribute('href', 'https://forms.gle/G412LwzsrqY9ZrxS6')
+        expect(link).toHaveAttribute('target', '_blank')
+        expect(screen.queryByTestId('job-card')).not.toBeInTheDocument()
+    })
+
+    it('should show job cards when there are jobs', async () => {
+        mockJobs.push({
+            title: 'Frontend Engineer',
+            company: 'Example Co',
+            location: 'Tokyo, Shinjuku',
+            salary: '600,000 - 12,000,000',
+            tags: ['TypeScript', 'JavaScript', 'Frontend'],
+            logoUrl: 'https://via.placeholder.com/150',
+            publicationDate: '2026/12/01',
+            jobPostingUrl: 'https://example.com',
+        })
+
+        render(<JobBoard />)
+
+        expect(await screen.findAllByTestId('job-card')).toHaveLength(1)
+        expect(screen.queryByTestId('job-empty-card')).not.toBeInTheDocument()
     })
 })
