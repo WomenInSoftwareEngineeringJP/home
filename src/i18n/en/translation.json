@@ -33,7 +33,9 @@
         "subtitle": "✨ Legacy Leadership Team ✨"
     },
     "job": {
-        "title": "✨ Job Board ✨"
+        "title": "✨ Job Board ✨",
+        "emptyPrompt": "Want to post a job to our community?",
+        "emptyCta": "Contact our team about event sponsorship."
     },
     "wiki": {
         "title": "📚 Wiki",
