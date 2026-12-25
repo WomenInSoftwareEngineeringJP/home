@@ -5,10 +5,9 @@ import jobData from '../src/routes/JobBoard/jobs.json' with { type: 'json' }
 const jobs: JobListing[] = jobData
 
 async function verifyEmptyState(jobsContainer: Locator, prompt: string, linkText: string) {
-    const card = jobsContainer.getByTestId('job-empty-card')
-    await expect(card).toContainText(prompt)
+    await expect(jobsContainer.getByText(prompt)).toBeVisible()
 
-    const link = card.getByRole('link', { name: linkText })
+    const link = jobsContainer.getByRole('link', { name: linkText })
     await expect(link).toBeVisible()
     await expect(link).toHaveAttribute('href', 'https://forms.gle/G412LwzsrqY9ZrxS6')
     await expect(link).toHaveAttribute('target', '_blank')
@@ -69,6 +68,6 @@ test.describe('when there are jobs', () => {
 
         await expect(cards).toHaveCount(jobs.length)
         await expect(cards).toContainText(jobs.map((job) => job.title))
-        await expect(jobsContainer.getByTestId('job-empty-card')).toHaveCount(0)
+        await expect(jobsContainer.getByText('Want to post a job to our community?')).toHaveCount(0)
     })
 })

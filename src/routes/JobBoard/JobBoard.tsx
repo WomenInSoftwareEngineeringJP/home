@@ -18,7 +18,7 @@ const JobBoard: FC = () => {
         <Stack spacing={4}>
             <Typography variant="h1">{t('job.title')}</Typography>
             {jobs.length === 0
-                ? <Card sx={{ bgcolor: 'primary.dark', width: '100%' }} data-testid="job-empty-card">
+                ? <Card sx={{ bgcolor: 'primary.dark', width: '100%' }}>
                     <CardContent>
                         <Typography>
                             {t('job.emptyPrompt')}{' '}

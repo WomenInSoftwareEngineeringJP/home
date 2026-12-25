@@ -8,6 +8,9 @@ const mockJobs = vi.hoisted((): JobData[] => [])
 
 vi.mock('../jobs.json', () => ({ default: mockJobs }))
 
+const prompt = 'Want to post a job to our community?'
+const linkName = 'Contact our team about event sponsorship.'
+
 describe('JobBoard', () => {
     afterEach(() => {
         cleanup()
@@ -18,9 +21,9 @@ describe('JobBoard', () => {
         render(<JobBoard />)
 
         expect(await screen.findByText('✨ Job Board ✨')).toBeVisible()
-        expect(screen.getByTestId('job-empty-card')).toHaveTextContent('Want to post a job to our community?')
+        expect(screen.getByText(prompt)).toBeVisible()
 
-        const link = screen.getByRole('link', { name: 'Contact our team about event sponsorship.' })
+        const link = screen.getByRole('link', { name: linkName })
         expect(link).toHaveAttribute('href', 'https://forms.gle/G412LwzsrqY9ZrxS6')
         expect(link).toHaveAttribute('target', '_blank')
         expect(screen.queryByTestId('job-card')).not.toBeInTheDocument()
@@ -41,6 +44,7 @@ describe('JobBoard', () => {
         render(<JobBoard />)
 
         expect(await screen.findAllByTestId('job-card')).toHaveLength(1)
-        expect(screen.queryByTestId('job-empty-card')).not.toBeInTheDocument()
+        expect(screen.queryByText(prompt)).not.toBeInTheDocument()
+        expect(screen.queryByRole('link', { name: linkName })).not.toBeInTheDocument()
     })
 })
