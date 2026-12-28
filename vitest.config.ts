@@ -19,7 +19,7 @@ export default defineConfig({
             extension: ['.ts', '.tsx'],
             all: true,
             include: ['src/**'],
-            exclude: ['src/tests/**', 'src/main.tsx'],
+            exclude: ['src/tests/**', 'src/main.tsx', '**/*.json'],
             watermarks: {
                 statements: [60, 80],
                 functions: [60, 80],
