@@ -7,8 +7,9 @@ import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTranslation } from 'react-i18next'
 import theme from '@/theme/theme'
 import event from '@/routes/Event/events.json'
-import EventData from '@/types/EventData'
 import EventCard from '@/components/EventCard/EventCard'
+import overrides from '@/routes/Event/event-overrides.json'
+import { applyOverrides } from '@/routes/Event/applyOverrides'
 
 const Event: FC = () => {
     const { t } = useTranslation()
@@ -22,7 +23,7 @@ const Event: FC = () => {
         <Typography variant="h2">{t('event.sponsoringEventTitle')}</Typography>
 
     const eventGrid: ReactNode[] = []
-    event.forEach((eventData: EventData) => {
+    applyOverrides(event, overrides).forEach((eventData) => {
         eventGrid.push(<EventCard key={eventData.id} event={eventData} />)
     })
 
